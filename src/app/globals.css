@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-handwriting: "Segoe Script", "Lucida Handwriting", "Brush Script MT", "Apple Chancery", cursive;
+}
+
+.polar-night-bg {
+  background-color: #050a14;
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-18px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0);
+  }
+  100% {
+    transform: translate3d(-18px, 0, 0);
+  }
+}
+
+.cloud-drift-slow {
+  animation: cloud-drift 38s ease-in-out infinite;
+}
+
+.cloud-drift-reverse {
+  animation: cloud-drift 48s ease-in-out infinite reverse;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  20% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, -118px, 0) scale(2.1);
+  }
+}
+
+.smoke-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: smoke-rise;
+  animation-duration: 7.5s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+.smoke-puff-1 {
+  animation-delay: 0s;
+}
+
+.smoke-puff-2 {
+  animation-delay: -1.9s;
+}
+
+.smoke-puff-3 {
+  animation-delay: -3.8s;
+}
+
+.smoke-puff-4 {
+  animation-delay: -5.6s;
+}
+
+@keyframes window-flicker {
+  0%,
+  100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.window-glow {
+  animation: window-flicker 4.5s ease-in-out infinite;
+}
+
+/* Animación de sobre abriéndose al llegar la postal */
+.envelope-reveal {
+  position: relative;
+  perspective: 900px;
+}
+
+.envelope-letter {
+  animation: letter-emerge 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letter-emerge {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.88);
+  }
+  28% {
+    opacity: 0;
+    transform: translateY(42px) scale(0.9);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.envelope-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: envelope-fade-away 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes envelope-fade-away {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+    visibility: hidden;
+  }
+}
+
+.envelope-shell {
+  position: relative;
+  width: min(300px, 84%);
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #f3e4c3 0%, #e5cfa2 100%);
+  border: 2px solid #b5852b;
+  box-shadow: 0 18px 36px -14px rgba(20, 12, 4, 0.45);
+  overflow: visible;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(31deg, rgba(110, 17, 24, 0.08) 49.5%, transparent 50%),
+    linear-gradient(-31deg, rgba(110, 17, 24, 0.08) 49.5%, transparent 50%);
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #edd9ae 0%, #e0c690 100%);
+  clip-path: polygon(0 100%, 50% 18%, 100% 100%);
+  border-top: 1px solid rgba(181, 133, 43, 0.4);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #8f1822 0%, #6e1118 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  z-index: 3;
+  animation: flap-open 0.55s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes flap-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(175deg);
+    opacity: 0.75;
+  }
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #e3b955 0%, #b5852b 70%, #865d14 100%);
+  border: 2px solid #fdf8ec;
+  box-shadow: 0 3px 8px rgba(30, 18, 6, 0.35);
+  z-index: 4;
+  animation: seal-pop 0.38s ease-out forwards;
+}
+
+@keyframes seal-pop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+}
+
+/* Scrollbar sutil en Cartas recientes */
+.recent-letters-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b5852b #ede0c4;
+}
+
+.recent-letters-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.recent-letters-scroll::-webkit-scrollbar-track {
+  background: #ede0c4;
+  border-radius: 9999px;
+}
+
+.recent-letters-scroll::-webkit-scrollbar-thumb {
+  background-color: #b5852b;
+  border-radius: 9999px;
+  border: 2px solid #ede0c4;
+}
+
+.stamp-postcard {
+  background-color: #fdf9ef;
+  background-image:
+    radial-gradient(circle at 0 8px, #fbf6ea 5px, transparent 5.5px),
+    radial-gradient(circle at 100% 8px, #fbf6ea 5px, transparent 5.5px),
+    radial-gradient(circle at 8px 0, #fbf6ea 5px, transparent 5.5px),
+    radial-gradient(circle at 8px 100%, #fbf6ea 5px, transparent 5.5px);
+  background-size:
+    100% 16px,
+    100% 16px,
+    16px 100%,
+    16px 100%;
+  background-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+  box-shadow: 0 14px 28px -12px rgba(45, 30, 15, 0.35);
+}
+
+.stamp-postcard-frame {
+  border: 2px solid #6e1118;
+  box-shadow: inset 0 0 0 3px #fcf7eb, inset 0 0 0 4.5px #b5852b;
+}
+
+@keyframes snowfall-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 108vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  will-change: transform;
+  animation-name: snowfall-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+  .cloud-drift-slow,
+  .cloud-drift-reverse,
+  .smoke-puff,
+  .window-glow,
+  .envelope-letter,
+  .envelope-flap,
+  .envelope-seal {
+    animation: none;
+  }
+  .envelope-overlay {
+    display: none;
+  }
+  .envelope-letter {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Impresión tamaño carta con márgenes estrechos: la postal cabe en 1 sola hoja */
+@page {
+  size: letter portrait;
+  margin: 0.2in;
+}
+
+@page legal-sheet {
+  size: legal portrait;
+  margin: 0.2in;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fdf9ef !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .north-pole-bg,
+  .snowflake,
+  .envelope-overlay {
+    display: none !important;
+  }
+
+  .print-root {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  body.print-legal-size .print-root {
+    page: legal-sheet;
+  }
+
+  .print-container,
+  .print-grid,
+  .print-mailbox-section,
+  .print-mailbox-card,
+  .print-postcard-slot,
+  .envelope-reveal {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fdf9ef !important;
+    backdrop-filter: none !important;
+  }
+
+  .envelope-letter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stamp-postcard {
+    width: 100% !important;
+    height: 10.52in !important;
+    box-sizing: border-box !important;
+    padding: 0.14in !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: #fdf9ef !important;
+    background-image: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  body.print-legal-size .stamp-postcard {
+    height: 13.52in !important;
+  }
+
+  .stamp-postcard-frame {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0.34in 0.38in !important;
+    background: #fcf7eb !important;
+    border: 3px solid #6e1118 !important;
+    box-shadow: inset 0 0 0 5px #fcf7eb, inset 0 0 0 7.5px #b5852b !important;
+    overflow: hidden !important;
+  }
+
+  .stamp-postcard-header {
+    flex-shrink: 0 !important;
+    margin-bottom: 0.2in !important;
+    padding-bottom: 0.14in !important;
+  }
+
+  .stamp-postcard-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+
+  body.print-legal-size .stamp-postcard-body {
+    font-size: 11.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .stamp-postcard-paragraph {
+    margin: 0 0 0.14in 0 !important;
+    text-indent: 0 !important;
+    text-align: justify;
+  }
+
+  .stamp-postcard-paragraph:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .stamp-postcard-signature {
+    flex-shrink: 0 !important;
+    margin-top: 0.2in !important;
+    font-size: 16pt !important;
+  }
+
+  .stamp-postcard-footer {
+    flex-shrink: 0 !important;
+    margin-top: auto !important;
+    padding-top: 0.14in !important;
+    padding-bottom: 0.04in !important;
+    border-top: 1.5px solid #dccaa6 !important;
+    font-size: 9.5pt !important;
+  }
+}
